@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6910-jpn-nichibenren
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nichibenrenassociationrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6910-jpn-nichibenren")
+  (:iri-base "https://itonami.cloud/ns/nichibenren-association-rule-catalog#")
+
+  (class :nichibenren-association-rule-catalog/AssociationRule
+    (:extends [:kotoba/Resource])
+    (:implements [:nichibenren-association-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nichibenren-association-rule-catalog/entityId)
+    (:required [:nichibenren-association-rule-catalog/entityId :nichibenren-association-rule-catalog/ruleCode :nichibenren-association-rule-catalog/ruleTitle :nichibenren-association-rule-catalog/ruleBody :nichibenren-association-rule-catalog/effectiveDate :nichibenren-association-rule-catalog/revisionCount :nichibenren-association-rule-catalog/isActive])
+    (:invariant "ruleCode must match pattern ^[A-Z0-9-]+-[0-9]{4}$ and effectiveDate must not be null when isActive is true.")
+    (:meaning "Enforces that every AssociationRule must have a non-empty ruleCode and a valid effectiveDate before being marked active."))
+
+  (class :nichibenren-association-rule-catalog/PrefecturalBarAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:nichibenren-association-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nichibenren-association-rule-catalog/entityId)
+    (:required [:nichibenren-association-rule-catalog/entityId :nichibenren-association-rule-catalog/prefectureCode :nichibenren-association-rule-catalog/associationName :nichibenren-association-rule-catalog/memberCount :nichibenren-association-rule-catalog/foundingDate :nichibenren-association-rule-catalog/isActive])
+    (:invariant "occurredAt <= auditEntries[0].occurredAt and auditEntries must be non-empty.")
+    (:meaning "Guarantees that every ComplianceFact is linked to at least one AuditLedgerEntry and that the fact's occurredAt precedes the ledger entry tim"))
+
+  (class :nichibenren-association-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:nichibenren-association-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nichibenren-association-rule-catalog/entityId)
+    (:required [:nichibenren-association-rule-catalog/entityId :nichibenren-association-rule-catalog/factType :nichibenren-association-rule-catalog/factDescription :nichibenren-association-rule-catalog/occurredAt :nichibenren-association-rule-catalog/severityScore :nichibenren-association-rule-catalog/isVerified])
+    (:invariant "if isVerified then all(citations.isVerified) must be true.")
+    (:meaning "Prevents a ComplianceFact from being marked isVerified=true unless all associated CitationRecords have isVerified=true."))
+
+  (class :nichibenren-association-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:nichibenren-association-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nichibenren-association-rule-catalog/entityId)
+    (:required [:nichibenren-association-rule-catalog/entityId :nichibenren-association-rule-catalog/entrySequence :nichibenren-association-rule-catalog/actionType :nichibenren-association-rule-catalog/actorId :nichibenren-association-rule-catalog/occurredAt :nichibenren-association-rule-catalog/payloadHash])
+    (:invariant "prefectureCode must match ^JP-[A-Z]{2}$ and correspond to a known Japanese prefecture.")
+    (:meaning "Ensures that a PrefecturalBarAssociation's prefectureCode is a valid ISO 3166-2 JP subdivision code."))
+
+  (class :nichibenren-association-rule-catalog/RuleGovernanceCommittee
+    (:extends [:kotoba/Resource])
+    (:implements [:nichibenren-association-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nichibenren-association-rule-catalog/entityId)
+    (:required [:nichibenren-association-rule-catalog/entityId :nichibenren-association-rule-catalog/committeeName :nichibenren-association-rule-catalog/memberCount :nichibenren-association-rule-catalog/quorumThreshold :nichibenren-association-rule-catalog/lastConvenedAt :nichibenren-association-rule-catalog/isActive])
+    (:invariant "governingCommittees.any(m => m.memberCount >= quorumThreshold) must be true for revise-association-rule to succeed.")
+    (:meaning "Requires that any rule revision action on an AssociationRule must be authorized by a RuleGovernanceCommittee meeting the quorumThreshold."))
+
+  (class :nichibenren-association-rule-catalog/CitationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:nichibenren-association-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nichibenren-association-rule-catalog/entityId)
+    (:required [:nichibenren-association-rule-catalog/entityId :nichibenren-association-rule-catalog/sourceUrl :nichibenren-association-rule-catalog/sourceTitle :nichibenren-association-rule-catalog/retrievedAt :nichibenren-association-rule-catalog/isVerified :nichibenren-association-rule-catalog/verificationScore])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verified citation linking a compliance fact or rule to an authoritative source document."))
+
+  (relation :nichibenren-association-rule-catalog/governsAssociationRule
+    (:from :nichibenren-association-rule-catalog/RuleGovernanceCommittee)
+    (:to :nichibenren-association-rule-catalog/AssociationRule)
+    (:foreign-key :nichibenren-association-rule-catalog/entityId))
+
+  (relation :nichibenren-association-rule-catalog/affiliatedPrefecture
+    (:from :nichibenren-association-rule-catalog/PrefecturalBarAssociation)
+    (:to :nichibenren-association-rule-catalog/AssociationRule)
+    (:foreign-key :nichibenren-association-rule-catalog/entityId))
+
+  (relation :nichibenren-association-rule-catalog/documentsComplianceFact
+    (:from :nichibenren-association-rule-catalog/AssociationRule)
+    (:to :nichibenren-association-rule-catalog/ComplianceFact)
+    (:foreign-key :nichibenren-association-rule-catalog/entityId))
+
+  (relation :nichibenren-association-rule-catalog/recordsAuditEntry
+    (:from :nichibenren-association-rule-catalog/ComplianceFact)
+    (:to :nichibenren-association-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :nichibenren-association-rule-catalog/entityId))
+
+  (relation :nichibenren-association-rule-catalog/citesSourceForFact
+    (:from :nichibenren-association-rule-catalog/ComplianceFact)
+    (:to :nichibenren-association-rule-catalog/CitationRecord)
+    (:foreign-key :nichibenren-association-rule-catalog/entityId))
+
+  (action :nichibenren-association-rule-catalog/publish-association-rule
+    (:target :nichibenren-association-rule-catalog/AssociationRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new self-regulatory rule into the Nichibenren catalog, creating an initial audit ledger entry and setting the rule to active status."))
+
+  (action :nichibenren-association-rule-catalog/revise-association-rule
+    (:target :nichibenren-association-rule-catalog/AssociationRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies an amendment to an existing association rule, incrementing the revision count and recording the change in the audit ledger."))
+
+  (action :nichibenren-association-rule-catalog/record-compliance-fact
+    (:target :nichibenren-association-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new compliance event against an association rule, assigning severity and marking the fact as pending verification."))
+
+  (action :nichibenren-association-rule-catalog/verify-citation-record
+    (:target :nichibenren-association-rule-catalog/CitationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the verify_citations script against a citation record to confirm source integrity and update the verification score."))
+
+  (action :nichibenren-association-rule-catalog/convene-governance-committee
+    (:target :nichibenren-association-rule-catalog/RuleGovernanceCommittee)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a committee session, updating the lastConvenedAt timestamp and triggering review of pending rule amendments."))
+
+)

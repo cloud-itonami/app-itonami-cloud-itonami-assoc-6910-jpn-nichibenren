@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-69-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiAssoc6910JpnNi",
+  "ontologySha256": "3c05b40f81a92f74c487d5c63e1483c6aed5a1f4f6e4a44f8277b85c2f1b741d",
+  "ontologyMetadataSha256": "fc665f1d07c865439e277f9053fe397fa42e496585932e976682f08adffeef2a",
+  "sdkTreeSha256": "8caada60c998028cb24dff187d1fd3a1f1fa7ee018ef2ded92a640a11f4c8253",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ff1a207c810796db61b2efa609fd566b5b1a35e0df8dbddc8a32def783aa9e96"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b8413468cb93bea18adbe813de1b520bcff3c8f05cc97352b9d3a278366f18a4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0278d217c517697ec3c454bf7169d110b424d5c96de464dbd843ea73a018778c"
+    },
+    {
+      "path": "sdk/ontology/actions/conveneGovernanceCommittee.ts",
+      "sha256": "8be83b9a6ec0d156187199cd0a4b527a81aef03480224280a07524edf6d3788a"
+    },
+    {
+      "path": "sdk/ontology/actions/publishAssociationRule.ts",
+      "sha256": "beb790ad3b987365d6100ebd4ffe366dc62cb15f1aeefc4416d9d7053484b750"
+    },
+    {
+      "path": "sdk/ontology/actions/recordComplianceFact.ts",
+      "sha256": "c01f91770751bbd4cbd77deefaf14e0bc60d83df8d536c663fd340f30ae7356d"
+    },
+    {
+      "path": "sdk/ontology/actions/reviseAssociationRule.ts",
+      "sha256": "075a3c00e6b2fd5f91d2862972960bde4ec2f496bb793811227199e63e3a9d26"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCitationRecord.ts",
+      "sha256": "a5dd6bc64890001abaa8aa7fd104c8054922fa03452caa858c89f3e1fdfb0900"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1f348f3a7a4e7b684d043d2d3bb5cc6353b5290c3a3c10421067f174ab863314"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "583d02d518575df44d7850e652e39cf78bcf405a3192d0db649931a2ec5f77ac"
+    },
+    {
+      "path": "sdk/ontology/objects/AssociationRule.ts",
+      "sha256": "a9131d119d3dace94d175feab89dae3972ca226c71c5ce4a8ac88041fb4e2542"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "1a31da158b309442bd03a24626200b8ecd7e213ee41b2c576f8e64726bea7fac"
+    },
+    {
+      "path": "sdk/ontology/objects/CitationRecord.ts",
+      "sha256": "fbd9729bad81627974a17681094d224b0d958cfd1673d34915527469d367932f"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceFact.ts",
+      "sha256": "ecf3d983767e9b27a4ee553d4397a8408fb247337058493a721bee7fd8f6add2"
+    },
+    {
+      "path": "sdk/ontology/objects/PrefecturalBarAssociation.ts",
+      "sha256": "4601b7ab0773b1504d0d8c04a3f42d5ea807065a145895b3f857e35d253d5e25"
+    },
+    {
+      "path": "sdk/ontology/objects/RuleGovernanceCommittee.ts",
+      "sha256": "d60f40085cf4950095ee88e47b1c62a518b90797f12c8363c1c70bd29e8b806c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
