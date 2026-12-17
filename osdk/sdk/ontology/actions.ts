@@ -1,5 +1,3 @@
-export { conveneGovernanceCommittee } from './actions/conveneGovernanceCommittee.js';
-export { publishAssociationRule } from './actions/publishAssociationRule.js';
-export { recordComplianceFact } from './actions/recordComplianceFact.js';
-export { reviseAssociationRule } from './actions/reviseAssociationRule.js';
-export { verifyCitationRecord } from './actions/verifyCitationRecord.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

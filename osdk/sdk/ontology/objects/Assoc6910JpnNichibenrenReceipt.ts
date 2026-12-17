@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssociationRule } from './AssociationRule.js';
+import type { Assoc6910JpnNichibenrenSchemeEntry } from './Assoc6910JpnNichibenrenSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RuleGovernanceCommittee {
+export namespace Assoc6910JpnNichibenrenReceipt {
   export type PropertyKeys =
-    | 'committeeName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastConvenedAt'
-    | 'memberCount'
-    | 'quorumThreshold'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedRules: AssociationRule.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6910JpnNichibenrenSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommitteeName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly committeeName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace RuleGovernanceCommittee {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace RuleGovernanceCommittee {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastConvenedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastConvenedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuorumThreshold'
+     *   display name: 'RootCid'
      */
-    readonly quorumThreshold: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,47 @@ export namespace RuleGovernanceCommittee {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RuleGovernanceCommittee, RuleGovernanceCommittee.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc6910JpnNichibenrenReceipt,
+    Assoc6910JpnNichibenrenReceipt.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RuleGovernanceCommittee.Props = keyof RuleGovernanceCommittee.Props,
-  > = $Osdk.Instance<RuleGovernanceCommittee, OPTIONS, K>;
+    K extends keyof Assoc6910JpnNichibenrenReceipt.Props = keyof Assoc6910JpnNichibenrenReceipt.Props,
+  > = $Osdk.Instance<Assoc6910JpnNichibenrenReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RuleGovernanceCommittee.Props = keyof RuleGovernanceCommittee.Props,
+    K extends keyof Assoc6910JpnNichibenrenReceipt.Props = keyof Assoc6910JpnNichibenrenReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RuleGovernanceCommittee extends $ObjectTypeDefinition {
+export interface Assoc6910JpnNichibenrenReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RuleGovernanceCommittee';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc6910JpnNichibenrenReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RuleGovernanceCommittee.ObjectSet;
-    props: RuleGovernanceCommittee.Props;
-    linksType: RuleGovernanceCommittee.Links;
-    strictProps: RuleGovernanceCommittee.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RuleGovernanceCommittee';
-    description: 'A committee within Nichibenren responsible for reviewing, amending, and approving self-regulatory rules.';
-    displayName: 'Rule Governance Committee';
+    objectSet: Assoc6910JpnNichibenrenReceipt.ObjectSet;
+    props: Assoc6910JpnNichibenrenReceipt.Props;
+    linksType: Assoc6910JpnNichibenrenReceipt.Links;
+    strictProps: Assoc6910JpnNichibenrenReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6910JpnNichibenrenReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6910-JPN-NICHIBENREN.';
+    displayName: 'ASSOC-6910-JPN-NICHIBENREN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +163,24 @@ export interface RuleGovernanceCommittee extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedRules: $ObjectMetadata.Link<AssociationRule, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6910JpnNichibenrenSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommitteeName'
+       *   display name: 'CanonicalTargetId'
        */
-      committeeName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +196,6 @@ export interface RuleGovernanceCommittee extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +208,39 @@ export interface RuleGovernanceCommittee extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastConvenedAt'
+       *   display name: 'ReceiptId'
        */
-      lastConvenedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuorumThreshold'
+       *   display name: 'RootCid'
        */
-      quorumThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +253,30 @@ export interface RuleGovernanceCommittee extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RuleGovernanceCommittee';
+    rid: 'ri.Assoc6910JpnNichibenrenReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RuleGovernanceCommittee = {
+export const Assoc6910JpnNichibenrenReceipt = {
   type: 'object',
-  apiName: 'RuleGovernanceCommittee',
+  apiName: 'Assoc6910JpnNichibenrenReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RuleGovernanceCommittee',
+    rid: 'ri.Assoc6910JpnNichibenrenReceipt',
   },
-} satisfies RuleGovernanceCommittee & { internalDoNotUseMetadata: { rid: string } } as RuleGovernanceCommittee;
+} satisfies Assoc6910JpnNichibenrenReceipt & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc6910JpnNichibenrenReceipt;

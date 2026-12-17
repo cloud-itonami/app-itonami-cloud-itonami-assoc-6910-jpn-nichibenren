@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-6910-jpn-nichibenren" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-69-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.nichibenrenassociationrulecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc6910jpnnichibenren" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc6910JpnNi" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Nichibenren Association Rule Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the Japan Federation of Bar Associations (Nichibenren) industry self-regulatory rule catalog, governing association-level compliance facts, rule governance, and audit-ledger traceability" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/nichibenren-association-rule-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-6910-JPN-NICHIBENREN Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-6910-JPN-NICHIBENREN: cloud-itonami-assoc-6910-jpn-nichibenren" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc6910JpnNichibenrenToRepositoryAnchor",
+    "fromObject": "Assoc6910JpnNichibenrenSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc6910JpnNichibenrenToCanonicalParent",
+    "fromObject": "Assoc6910JpnNichibenrenSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-6910-jpn-nichibenren-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "AssociationRule": "entityId",
-  "PrefecturalBarAssociation": "entityId",
-  "ComplianceFact": "entityId",
-  "AuditLedgerEntry": "entityId",
-  "RuleGovernanceCommittee": "entityId",
-  "CitationRecord": "entityId"
+  "Assoc6910JpnNichibenrenSchemeEntry": "schemeEntryId",
+  "Assoc6910JpnNichibenrenConceptNode": "conceptNodeId",
+  "Assoc6910JpnNichibenrenCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc6910JpnNichibenrenReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "publish-association-rule": {
-    "objectType": "AssociationRule",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc6910JpnNichibenrenSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "revise-association-rule": {
-    "objectType": "AssociationRule",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Assoc6910JpnNichibenrenConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-compliance-fact": {
-    "objectType": "ComplianceFact",
-    "primaryKey": "entityId"
-  },
-  "verify-citation-record": {
-    "objectType": "CitationRecord",
-    "primaryKey": "entityId"
-  },
-  "convene-governance-committee": {
-    "objectType": "RuleGovernanceCommittee",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc6910JpnNichibenrenCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

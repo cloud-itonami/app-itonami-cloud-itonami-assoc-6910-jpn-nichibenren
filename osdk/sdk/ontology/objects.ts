@@ -1,6 +1,6 @@
-export { AssociationRule } from './objects/AssociationRule.js';
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { CitationRecord } from './objects/CitationRecord.js';
-export { ComplianceFact } from './objects/ComplianceFact.js';
-export { PrefecturalBarAssociation } from './objects/PrefecturalBarAssociation.js';
-export { RuleGovernanceCommittee } from './objects/RuleGovernanceCommittee.js';
+export { Assoc6910JpnNichibenrenConceptNode } from './objects/Assoc6910JpnNichibenrenConceptNode.js';
+export { Assoc6910JpnNichibenrenCrosswalkEdge } from './objects/Assoc6910JpnNichibenrenCrosswalkEdge.js';
+export { Assoc6910JpnNichibenrenReceipt } from './objects/Assoc6910JpnNichibenrenReceipt.js';
+export { Assoc6910JpnNichibenrenSchemeEntry } from './objects/Assoc6910JpnNichibenrenSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
